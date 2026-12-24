@@ -1,0 +1,26 @@
+# 环境与密钥
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 运行状态与缓存
+.ads_token_cache.json
+.entity_events_queue.json
+.stream_*.json
+fx_locks.json
+state.db
+
+# 日志
+logs/
+*.log
+
+# 备份目录
+backup_storeid_20261201/
+
+# macOS 垃圾
+._*
+.DS_Store
