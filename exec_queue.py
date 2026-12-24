@@ -131,7 +131,7 @@ def reap_expired(cur) -> dict:
 def persist_outcome(conn, cur, *, qid, token, status, result_payload, summary,
                     error_kind, http_status, step, advice_id):
     """锁父行后落账并聚合。失败时只重试落账，调用方应提供无其他工作的连接。"""
-    payload = json.dumps(result_payload, ensure_ascii=False) if result_payload is not None else None
+    payload = json.dumps(result_payload if result_payload is not None else {}, ensure_ascii=False)
     autocommit = conn.autocommit
     if autocommit:
         conn.autocommit = False

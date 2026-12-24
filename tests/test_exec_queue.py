@@ -169,7 +169,7 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(self.cur.execute.call_args_list[1:], [
             call(queue.LOCK_ADVICE_SQL, (8,)),
             call(queue.OUTCOME_QUEUE_SQL, (
-                FAILED, None, "later", "busy", 503, "first", FAILED, 1, "t",
+                FAILED, "{}", "later", "busy", 503, "first", FAILED, 1, "t",
             )),
             call(queue.QUEUE_STATUSES_SQL, (8,)),
             call(queue.UPDATE_ADVICE_SQL, (FAILED, FAILED, 8)),
